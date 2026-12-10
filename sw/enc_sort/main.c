@@ -3,6 +3,7 @@
 
 #define MAX_N 16
 #define RAM_SIZE 0x2000
+#define GPIO_IN_ADDR 0x80020000u
 
 // The elements sit at a fixed address (0x1800, see link.ld) so they can be watched in memory.
 static ct_t vec[MAX_N] __attribute__((section(".vec")));
@@ -21,6 +22,12 @@ static int starts_with(const char *s, const char *prefix)
 __attribute__((noinline)) static uint32_t read_word(uint32_t addr)
 {
   return *(volatile uint32_t *)addr;
+}
+
+// Read the physical FPGA mode switch
+static int read_mode_switch(void)
+{
+  return read_word(GPIO_IN_ADDR) & 1u;
 }
 
 // Prints count words read straight from memory, per_line words to a line.
@@ -130,8 +137,15 @@ void main(void)
       print_str("ready\r\n");
       continue;
     }
-    if (starts_with(line, "load "))
-      load(line + 5);
+   if (starts_with(line, "mode"))
+{
+  if (read_mode_switch())
+    print_str("mode se\r\n");
+  else
+    print_str("mode plain\r\n");
+}
+else if (starts_with(line, "load "))
+  load(line + 5);
     else if (starts_with(line, "step"))
       step();
     else if (starts_with(line, "show"))

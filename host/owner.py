@@ -64,6 +64,17 @@ class Board:
 
     def close(self):
         self.s.close()
+    
+    def read_mode(self):
+        reply = self.cmd("mode")
+
+        if "mode se" in reply:
+            return "se"
+
+        if "mode plain" in reply:
+            return "plain"
+
+        raise RuntimeError(f"Invalid mode response: {reply}")
 
     def sync(self, timeout=None):
         """Waits for the firmware's "ready"; with a timeout, raises TimeoutError instead of waiting forever."""
@@ -230,6 +241,11 @@ def run_demo(values, port, baud, auto, modes):
         os.system("")  # turns on ANSI escape codes in the Windows console
     board = Board(port, baud)
     board.sync()
+
+    mode = board.read_mode()
+    print(f"FPGA switch selected: {mode}")
+
+    modes = [mode]
     pacer = Pacer(auto)
     for mode in modes:
         sort_on_board(board, mode, values, pacer)
