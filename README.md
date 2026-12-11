@@ -16,6 +16,10 @@ The interactive sorting demonstration supports physical selection between conven
 
 **YouTube description:** This project implements sequestered encryption on a RISC-V processor using a SIMON-128/128 cryptographic accelerator on the Digilent Nexys A7 FPGA. An interactive sorting demonstration uses a physical FPGA switch to select plaintext or encrypted computation, illustrating how sensitive values can remain encrypted in CPU-visible memory while producing the same correct sorting result. Live memory inspection and clock-cycle measurements demonstrate the trade-off between data confidentiality and computational performance.
 
+## Project Slides
+
+https://docs.google.com/presentation/d/1DUlT1CVpx0I3_7XvdZ06_kvuPtNGvwXVssBsHGWjFY4/edit?usp=sharing
+
 ## Features
 
 - RV32I-based RVX processor with a memory-mapped SE accelerator.
